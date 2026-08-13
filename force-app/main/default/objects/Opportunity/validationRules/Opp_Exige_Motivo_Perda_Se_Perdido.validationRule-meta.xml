@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opp_Exige_Motivo_Perda_Se_Perdido</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(StageName, &quot;Closed Lost&quot;),
+    ISBLANK(TEXT(Motivo_Perda__c))
+)</errorConditionFormula>
+    <errorDisplayField>Motivo_Perda__c</errorDisplayField>
+    <errorMessage>Informe o Motivo da Perda para fechar a Oportunidade como Perdida.</errorMessage>
+</ValidationRule>
