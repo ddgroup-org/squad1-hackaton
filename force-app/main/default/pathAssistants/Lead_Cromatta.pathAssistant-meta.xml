@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Qualificação do Lead - Cromatta</masterLabel>
+    <recordTypeName>Cromatta</recordTypeName>
+    <pathAssistantSteps>
+        <fieldNames>Company</fieldNames>
+        <info>Registrar os dados iniciais e identificar o potencial cliente.</info>
+        <picklistValueName>Prospecção</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <info>Confirmar contato e interesse inicial.</info>
+        <picklistValueName>Primeiro Contato Realizado</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>MobilePhone</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <info>Garantir que os dados de contato estejam atualizados antes da visita.</info>
+        <picklistValueName>Visita Agendada</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>MobilePhone</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <info>Preparar a apresentação do catálogo e coletar informações técnicas.</info>
+        <picklistValueName>Reunião Agendada</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Frente_Atuacao__c</fieldNames>
+        <fieldNames>Produtos_Interesse__c</fieldNames>
+        <info>Confirmar frente de atuação e produtos de interesse antes da conversão.</info>
+        <picklistValueName>Qualificado</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Motivo_Perda_Lead__c</fieldNames>
+        <info>Registrar obrigatoriamente o motivo comercial da perda para análise posterior.</info>
+        <picklistValueName>Desqualificado</picklistValueName>
+    </pathAssistantSteps>
+</PathAssistant>
