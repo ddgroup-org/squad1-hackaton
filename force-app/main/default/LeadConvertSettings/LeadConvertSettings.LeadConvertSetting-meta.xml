@@ -25,4 +25,5 @@
         </mappingFields>
         <outputObject>Opportunity</outputObject>
     </objectMapping>
+    <opportunityCreationOptions>VisibleOptional</opportunityCreationOptions>
 </LeadConvertSettings>
