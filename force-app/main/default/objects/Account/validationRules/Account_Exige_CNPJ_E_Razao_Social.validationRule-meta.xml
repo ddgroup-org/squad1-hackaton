@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Exige_CNPJ_E_Razao_Social</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    ISBLANK(CNPJ__c),
+    ISBLANK(Razao_Social__c)
+)</errorConditionFormula>
+    <errorMessage>Informe o CNPJ e a Razão Social para salvar a Conta.</errorMessage>
+</ValidationRule>
