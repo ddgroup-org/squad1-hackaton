@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Preco_Produto_Expirado</fullName>
+    <active>true</active>
+    <description>Trava 1 — impede inserir/editar item cujo produto não tenha preço técnico validado no dia. Valida no nível do item; não bloqueia retroativamente o avanço de estágio de itens já salvos e não editados.</description>
+    <errorConditionFormula>OR(
+    ISBLANK(Product2.Data_Ultima_Aprovacao__c),
+    DATEVALUE(Product2.Data_Ultima_Aprovacao__c) &lt; TODAY()
+)</errorConditionFormula>
+    <errorMessage>O preço base deste produto expirou hoje devido à volatilidade de matéria-prima. Solicite a revalidação ao Jacob.</errorMessage>
+    <errorDisplayField>Product2Id</errorDisplayField>
+</ValidationRule>

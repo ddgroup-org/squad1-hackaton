@@ -3,9 +3,17 @@
     <fullName>Status_Aprovacao_Margem__c</fullName>
     <externalId>false</externalId>
     <label>Status da Aprovação de Margem</label>
-    <length>255</length>
     <required>false</required>
     <trackTrending>false</trackTrending>
-    <type>Text</type>
-    <unique>false</unique>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Não Requerido</fullName><default>true</default><label>Não Requerido</label></value>
+            <value><fullName>Pendente</fullName><default>false</default><label>Pendente</label></value>
+            <value><fullName>Aprovado por Jacob</fullName><default>false</default><label>Aprovado por Jacob</label></value>
+            <value><fullName>Rejeitado</fullName><default>false</default><label>Rejeitado</label></value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>

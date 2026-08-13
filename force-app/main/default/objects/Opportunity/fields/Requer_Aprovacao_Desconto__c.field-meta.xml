@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requer_Aprovacao_Desconto__c</fullName>
+    <label>Requer Aprovação de Desconto</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+    <description>Verdadeiro se algum OpportunityLineItem desta oportunidade tiver Tem_Desconto__c = true. OpportunityLineItem não expõe um Master-Detail configurável, portanto Roll-Up Summary nativo não é possível aqui; o campo é mantido pelos flows Opportunity_Manter_Flag_Desconto (insert/update) e Opportunity_Manter_Flag_Desconto_Delete (delete) no OpportunityLineItem.</description>
+</CustomField>

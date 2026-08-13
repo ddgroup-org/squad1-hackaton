@@ -11,6 +11,14 @@
             <inputField>Produto_Atual__c</inputField>
             <outputField>Produto_Atual__c</outputField>
         </mappingFields>
+        <mappingFields>
+            <inputField>CNPJ__c</inputField>
+            <outputField>CNPJ__c</outputField>
+        </mappingFields>
+        <mappingFields>
+            <inputField>Razao_Social__c</inputField>
+            <outputField>Razao_Social__c</outputField>
+        </mappingFields>
         <outputObject>Account</outputObject>
     </objectMapping>
     <objectMapping>
@@ -24,6 +32,14 @@
             <outputField>Produto_Interesse__c</outputField>
         </mappingFields>
         <outputObject>Opportunity</outputObject>
+    </objectMapping>
+    <objectMapping>
+        <inputObject>Lead</inputObject>
+        <mappingFields>
+            <inputField>Area_Empresa__c</inputField>
+            <outputField>Area_Empresa__c</outputField>
+        </mappingFields>
+        <outputObject>Contact</outputObject>
     </objectMapping>
     <opportunityCreationOptions>VisibleOptional</opportunityCreationOptions>
 </LeadConvertSettings>

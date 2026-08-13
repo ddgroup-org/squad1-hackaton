@@ -3,16 +3,19 @@
     <fullName>Experimentacao_Sales_Process</fullName>
     <isActive>true</isActive>
     <values>
-        <fullName>Qualification</fullName>
+        <fullName>Qualificação &amp; Levantamento</fullName>
     </values>
     <values>
-        <fullName>Discovery</fullName>
+        <fullName>Desenvolvimento / Amostra</fullName>
+    </values>
+    <values>
+        <fullName>Envio &amp; Teste de Amostra</fullName>
+    </values>
+    <values>
+        <fullName>Formulation/Aprovação de Preço</fullName>
     </values>
     <values>
         <fullName>Proposal/Quote</fullName>
-    </values>
-    <values>
-        <fullName>Negotiation</fullName>
     </values>
     <values>
         <fullName>Closed Won</fullName>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Area_Empresa__c</fullName>
+    <externalId>false</externalId>
+    <label>Área na Empresa</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Compras</fullName><default>false</default><label>Compras</label></value>
+            <value><fullName>Comercial</fullName><default>false</default><label>Comercial</label></value>
+            <value><fullName>Técnico/Laboratório</fullName><default>false</default><label>Técnico/Laboratório</label></value>
+            <value><fullName>Financeiro</fullName><default>false</default><label>Financeiro</label></value>
+            <value><fullName>Diretoria</fullName><default>false</default><label>Diretoria</label></value>
+            <value><fullName>Outros</fullName><default>false</default><label>Outros</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

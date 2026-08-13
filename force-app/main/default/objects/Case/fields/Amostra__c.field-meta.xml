@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amostra__c</fullName>
+    <label>Amostra</label>
+    <type>Lookup</type>
+    <referenceTo>Amostra__c</referenceTo>
+    <relationshipLabel>Casos</relationshipLabel>
+    <relationshipName>Cases</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <description>Amostra relacionada a este Caso de atendimento técnico.</description>
+</CustomField>

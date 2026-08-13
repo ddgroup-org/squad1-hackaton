@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Aprovacao_Produto__c</fullName>
+    <label>Status da Aprovação do Produto</label>
+    <type>Picklist</type>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Rascunho</fullName><default>true</default><label>Rascunho</label></value>
+            <value><fullName>Em Aprovação</fullName><default>false</default><label>Em Aprovação</label></value>
+            <value><fullName>Aprovado</fullName><default>false</default><label>Aprovado</label></value>
+            <value><fullName>Rejeitado</fullName><default>false</default><label>Rejeitado</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

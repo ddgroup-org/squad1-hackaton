@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Ao excluir um OpportunityLineItem, recalcula Opportunity.Requer_Aprovacao_Desconto__c via subflow, desconsiderando o próprio item (que ainda existe no momento do before-delete).</description>
+    <environments>Default</environments>
+    <interviewLabel>OLI - Manter Flag de Desconto (Delete) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>OLI - Manter Flag de Desconto (Delete)</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Recalcular_Flag_Desconto_Sem_Este_Item</targetReference>
+        </connector>
+        <object>OpportunityLineItem</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Recalcular_Flag_Desconto_Sem_Este_Item</name>
+        <label>Recalcular Flag de Desconto (sem este item)</label>
+        <locationX>50</locationX>
+        <locationY>120</locationY>
+        <flowName>Opportunity_Recalcular_Flag_Desconto</flowName>
+        <inputAssignments>
+            <name>opportunityId</name>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>excludeLineItemId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>

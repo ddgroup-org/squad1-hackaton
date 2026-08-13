@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Exige_Campos_Obrigatorios</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    ISBLANK(Email),
+    AND(ISBLANK(Phone), ISBLANK(MobilePhone)),
+    ISBLANK(TEXT(Area_Empresa__c))
+)</errorConditionFormula>
+    <errorMessage>Informe o Nome, E-mail, Telefone e a Área na Empresa para salvar o Contato.</errorMessage>
+</ValidationRule>
