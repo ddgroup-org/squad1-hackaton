@@ -27,4 +27,8 @@
         <field>Lead.Motivo_Perda_Lead__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <recordTypeVisibilities>
+        <recordType>Lead.Cromatta</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
 </PermissionSet>

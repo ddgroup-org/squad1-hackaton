@@ -4,7 +4,7 @@
     <entityName>Lead</entityName>
     <fieldName>Status</fieldName>
     <masterLabel>Qualificação do Lead - Cromatta</masterLabel>
-    <recordTypeName>Master</recordTypeName>
+    <recordTypeName>Cromatta</recordTypeName>
     <pathAssistantSteps>
         <fieldNames>Company</fieldNames>
         <info>Registrar os dados iniciais e identificar o potencial cliente.</info>
