@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <decisions>
+        <name>Decision_VerificarOrigem</name>
+        <label>Definiu ou Alterou Data de Envio?</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <defaultConnectorLabel>Não é definição de envio</defaultConnectorLabel>
+        <rules>
+            <name>DefinirAncora</name>
+            <label>Sim</label>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>EhDefinicaoDeEnvio</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_Data_Proxima_Cobranca</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Decision_AindaEmAndamento</name>
+        <label>Amostra Ainda em Andamento?</label>
+        <locationX>326</locationX>
+        <locationY>240</locationY>
+        <defaultConnectorLabel>Não - Encerrar Ciclo</defaultConnectorLabel>
+        <rules>
+            <name>AindaEmAndamento</name>
+            <label>Sim</label>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Enviada ao Cliente</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Em Teste</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Task_Cobranca</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+    <description>Ao preencher a Data de Envio da Amostra, agenda cobrança de retorno ao vendedor (owner da Conta) a cada 10 dias úteis, enquanto o Status permanecer "Enviada ao Cliente" ou "Em Teste".</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>EhDefinicaoDeEnvio</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISCHANGED({!$Record.Data_Envio__c}), NOT(ISBLANK({!$Record.Data_Envio__c})))</expression>
+    </formulas>
+    <formulas>
+        <name>BusinessDate_DataEnvio10</name>
+        <dataType>Date</dataType>
+        <expression>{!$Record.Data_Envio__c} + 10 + (FLOOR((MOD({!$Record.Data_Envio__c} - DATE(1900,1,7), 7) + 10) / 5) * 2)</expression>
+    </formulas>
+    <formulas>
+        <name>BusinessDate_Hoje10</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 10 + (FLOOR((MOD(TODAY() - DATE(1900,1,7), 7) + 10) / 5) * 2)</expression>
+    </formulas>
+    <formulas>
+        <name>AssuntoCobranca</name>
+        <dataType>String</dataType>
+        <expression>"Cobrar retorno sobre teste de amostra - " &amp; {!$Record.Conta__r.Name}</expression>
+    </formulas>
+    <interviewLabel>Amostra - Acompanhamento de Envio {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Amostra - Acompanhamento de Envio (10 dias úteis)</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Task_Cobranca</name>
+        <label>Criar Task de Cobrança para o Vendedor</label>
+        <locationX>326</locationX>
+        <locationY>360</locationY>
+        <connector>
+            <targetReference>Reagendar_Proxima_Cobranca</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>AssuntoCobranca</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.Conta__r.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Normal</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <recordUpdates>
+        <name>Atualizar_Data_Proxima_Cobranca</name>
+        <label>Definir Data da Próxima Cobrança</label>
+        <locationX>176</locationX>
+        <locationY>240</locationY>
+        <inputAssignments>
+            <field>Data_Proxima_Cobranca__c</field>
+            <value>
+                <elementReference>BusinessDate_DataEnvio10</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Reagendar_Proxima_Cobranca</name>
+        <label>Reagendar Próxima Cobrança (+10 dias úteis)</label>
+        <locationX>326</locationX>
+        <locationY>480</locationY>
+        <inputAssignments>
+            <field>Data_Proxima_Cobranca__c</field>
+            <value>
+                <elementReference>BusinessDate_Hoje10</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decision_VerificarOrigem</targetReference>
+        </connector>
+        <filterFormula>OR(AND(ISCHANGED({!$Record.Data_Envio__c}), NOT(ISBLANK({!$Record.Data_Envio__c}))), ISCHANGED({!$Record.Data_Proxima_Cobranca__c}))</filterFormula>
+        <object>Amostra__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+        <scheduledPaths>
+            <name>Path_10_Dias_Uteis</name>
+            <label>10 dias úteis após a data de referência</label>
+            <offsetNumber>0</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <timeSource>RecordField</timeSource>
+            <recordField>Data_Proxima_Cobranca__c</recordField>
+            <connector>
+                <targetReference>Decision_AindaEmAndamento</targetReference>
+            </connector>
+        </scheduledPaths>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Qtd_Casos__c</fullName>
+    <label>Qtd. Casos</label>
+    <type>Number</type>
+    <precision>18</precision>
+    <scale>0</scale>
+    <defaultValue>0</defaultValue>
+    <required>false</required>
+    <description>Contador de Cases (Atendimento Técnico) vinculados a esta Amostra. Mantido pelos flows Case_Manter_Contador_Amostra e Case_Manter_Contador_Amostra_Delete (Case.Amostra__c é Lookup, não Master-Detail, então não há Roll-Up Summary nativo).</description>
+</CustomField>

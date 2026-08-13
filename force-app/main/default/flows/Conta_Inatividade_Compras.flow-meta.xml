@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <decisions>
+        <name>Decision_AvaliarInatividade</name>
+        <label>Avaliar Inatividade de Compras</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <defaultConnectorLabel>Sem Alteração</defaultConnectorLabel>
+        <rules>
+            <name>TornouInativo</name>
+            <label>Tornou-se Inativo Agora</label>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>DiasSemComprar</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <numberValue>60.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Inatividade_60_Dias__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Marcar_Inativo</targetReference>
+            </connector>
+        </rules>
+        <rules>
+            <name>Reativou</name>
+            <label>Voltou a Comprar</label>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>DiasSemComprar</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <numberValue>60.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Inatividade_60_Dias__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Desmarcar_Inativo</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+    <description>Flow agendado diário que avalia a Conta: se passou 60+ dias sem compra, marca a flag de inatividade e cria Task para o vendedor; se voltou a comprar, remove a flag. Flag usada no relatório semanal de receitas e risco de carteira.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>DiasSemComprar</name>
+        <dataType>Number</dataType>
+        <scale>0</scale>
+        <expression>TODAY() - {!$Record.Data_Ultima_Compra__c}</expression>
+    </formulas>
+    <interviewLabel>Conta - Inatividade de Compras {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Conta - Inatividade de Compras (60 dias)</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Task_Inatividade</name>
+        <label>Criar Task de Contato Comercial</label>
+        <locationX>176</locationX>
+        <locationY>360</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Cliente sem comprar há mais de 60 dias. Fazer contato comercial.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <recordUpdates>
+        <name>Marcar_Inativo</name>
+        <label>Marcar Flag de Inatividade</label>
+        <locationX>176</locationX>
+        <locationY>240</locationY>
+        <connector>
+            <targetReference>Create_Task_Inatividade</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Inatividade_60_Dias__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Desmarcar_Inativo</name>
+        <label>Desmarcar Flag de Inatividade</label>
+        <locationX>376</locationX>
+        <locationY>240</locationY>
+        <inputAssignments>
+            <field>Inatividade_60_Dias__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decision_AvaliarInatividade</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Data_Ultima_Compra__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-08-14</startDate>
+            <startTime>02:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

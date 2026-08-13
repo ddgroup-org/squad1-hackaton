@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inatividade_60_Dias__c</fullName>
+    <defaultValue>false</defaultValue>
+    <externalId>false</externalId>
+    <label>Inatividade de Compras (60+ dias)</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+    <description>Flag atualizado pelo Flow de Inatividade de Compras. Usado no relatório semanal de receitas e risco de carteira.</description>
+</CustomField>

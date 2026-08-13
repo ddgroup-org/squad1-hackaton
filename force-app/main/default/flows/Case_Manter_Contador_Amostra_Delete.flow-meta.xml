@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Ao excluir um Case vinculado a uma Amostra (Case.Amostra__c), recalcula o contador Qtd_Casos__c da Amostra, desconsiderando o próprio Case (que ainda existe no momento do before-delete). Este flow NUNCA altera o campo Status__c da Amostra.</description>
+    <environments>Default</environments>
+    <interviewLabel>Case - Manter Contador da Amostra (Delete) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Manter Contador da Amostra (Delete)</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Recalcular_Amostra_Sem_Este_Case</targetReference>
+        </connector>
+        <filterFormula>NOT(ISBLANK({!$Record.Amostra__c}))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Recalcular_Amostra_Sem_Este_Case</name>
+        <label>Recalcular Amostra (sem este Case)</label>
+        <locationX>50</locationX>
+        <locationY>120</locationY>
+        <flowName>Amostra_Recalcular_Qtd_Casos</flowName>
+        <inputAssignments>
+            <name>amostraId</name>
+            <value>
+                <elementReference>$Record.Amostra__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>excludeCaseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>

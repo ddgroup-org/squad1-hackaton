@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <decisions>
+        <name>Decision_AdminEncontrado</name>
+        <label>Administrador Encontrado?</label>
+        <locationX>176</locationX>
+        <locationY>480</locationY>
+        <defaultConnectorLabel>Não Encontrado</defaultConnectorLabel>
+        <rules>
+            <name>AdminEncontrado</name>
+            <label>Sim</label>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Admin_User.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Task_Admin</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+    <description>Quando uma Amostra atinge 2 ou mais reformulações, cria Task para o vendedor (owner da Conta) e notifica o Administrador do sistema para avaliar viabilidade técnica/comercial.</description>
+    <environments>Default</environments>
+    <interviewLabel>Amostra - Limite de Reformulações {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Amostra - Limite de Reformulações</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Task_Vendedor</name>
+        <label>Criar Task para o Vendedor</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <connector>
+            <targetReference>Get_Profile_Admin</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Atenção: Amostra atingiu o limite de 2 reformulações. Avaliar viabilidade técnica/comercial</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.Conta__r.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Task_Admin</name>
+        <label>Criar Task de Notificação para o Admin</label>
+        <locationX>176</locationX>
+        <locationY>600</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Atenção: Amostra atingiu o limite de 2 reformulações. Avaliar viabilidade técnica/comercial</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Admin_User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Profile_Admin</name>
+        <label>Buscar Perfil System Administrator</label>
+        <locationX>176</locationX>
+        <locationY>240</locationY>
+        <connector>
+            <targetReference>Get_Admin_User</targetReference>
+        </connector>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Profile</object>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>System Administrator</stringValue>
+            </value>
+        </filters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Admin_User</name>
+        <label>Buscar Usuário Administrador</label>
+        <locationX>176</locationX>
+        <locationY>360</locationY>
+        <connector>
+            <targetReference>Decision_AdminEncontrado</targetReference>
+        </connector>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ProfileId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Profile_Admin.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Create_Task_Vendedor</targetReference>
+        </connector>
+        <filterFormula>OR(
+    AND(ISNEW(), NOT(ISBLANK({!$Record.Qtd_Reformulacoes__c})), {!$Record.Qtd_Reformulacoes__c} &gt;= 2),
+    AND(ISCHANGED({!$Record.Qtd_Reformulacoes__c}), {!$Record.Qtd_Reformulacoes__c} &gt;= 2, PRIORVALUE({!$Record.Qtd_Reformulacoes__c}) &lt; 2)
+)</filterFormula>
+        <object>Amostra__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <decisions>
+        <name>Decision_TinhaAmostraAnterior</name>
+        <label>Case Tinha Amostra Anterior?</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <defaultConnector>
+            <targetReference>Decision_TemAmostraAtual</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>TinhaAmostraAnterior</name>
+            <label>Sim</label>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AmostraAnteriorId</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Recalcular_Amostra_Anterior</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Decision_TemAmostraAtual</name>
+        <label>Case Tem Amostra Atual?</label>
+        <locationX>326</locationX>
+        <locationY>360</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>TemAmostraAtual</name>
+            <label>Sim</label>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Amostra__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Recalcular_Amostra_Atual</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+    <description>Ao criar/atualizar um Case vinculado a uma Amostra (Case.Amostra__c), recalcula o contador Qtd_Casos__c da Amostra atual e, em caso de reparent, também da Amostra anterior. Este flow NUNCA altera o campo Status__c da Amostra.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AmostraAnteriorId</name>
+        <dataType>String</dataType>
+        <expression>PRIORVALUE({!$Record.Amostra__c})</expression>
+    </formulas>
+    <interviewLabel>Case - Manter Contador da Amostra {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Manter Contador da Amostra (Insert/Update)</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decision_TinhaAmostraAnterior</targetReference>
+        </connector>
+        <filterFormula>ISCHANGED({!$Record.Amostra__c})</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Recalcular_Amostra_Anterior</name>
+        <label>Recalcular Amostra Anterior</label>
+        <locationX>176</locationX>
+        <locationY>240</locationY>
+        <connector>
+            <targetReference>Decision_TemAmostraAtual</targetReference>
+        </connector>
+        <flowName>Amostra_Recalcular_Qtd_Casos</flowName>
+        <inputAssignments>
+            <name>amostraId</name>
+            <value>
+                <elementReference>AmostraAnteriorId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Recalcular_Amostra_Atual</name>
+        <label>Recalcular Amostra Atual</label>
+        <locationX>326</locationX>
+        <locationY>480</locationY>
+        <flowName>Amostra_Recalcular_Qtd_Casos</flowName>
+        <inputAssignments>
+            <name>amostraId</name>
+            <value>
+                <elementReference>$Record.Amostra__c</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>
