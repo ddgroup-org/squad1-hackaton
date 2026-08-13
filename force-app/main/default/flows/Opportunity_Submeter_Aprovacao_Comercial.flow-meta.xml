@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <actionCalls>
+        <name>Submeter_Para_Aprovacao</name>
+        <label>Submeter para Aprovação</label>
+        <locationX>50</locationX>
+        <locationY>120</locationY>
+        <actionName>submit</actionName>
+        <actionType>submit</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>objectId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <description>Dispara automaticamente o Approval Process "Aprovacao_Desconto_Comercial" quando Requer_Aprovacao_Desconto__c passa a Verdadeiro (Critério de Entrada da Oportunidade).</description>
+    <environments>Default</environments>
+    <interviewLabel>Opportunity - Submeter Aprovação Comercial {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity - Submeter para Aprovação Comercial</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Submeter_Para_Aprovacao</targetReference>
+        </connector>
+        <filterFormula>AND(
+    {!$Record.Requer_Aprovacao_Desconto__c},
+    ISCHANGED({!$Record.Requer_Aprovacao_Desconto__c}),
+    NOT(ISPICKVAL({!$Record.Status_Aprovacao_Margem__c}, "Aprovado por Jacob"))
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

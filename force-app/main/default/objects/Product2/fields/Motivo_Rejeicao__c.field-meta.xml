@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_Rejeicao__c</fullName>
+    <label>Motivo da Rejeição</label>
+    <type>LongTextArea</type>
+    <length>32768</length>
+    <visibleLines>4</visibleLines>
+    <required>false</required>
+    <description>Justificativa obrigatória para a rejeição do preço. Deve ser preenchida pelo aprovador (Jacob) ANTES de clicar em Rejeitar no histórico de aprovação — o registro fica editável para o aprovador atual enquanto está "Em Aprovação" (recordEditability = AdminOrCurrentApprover). A Validation Rule Rejeicao_Requer_Motivo bloqueia a gravação de Status_Aprovacao_Produto__c = "Rejeitado" sem este campo preenchido.</description>
+</CustomField>

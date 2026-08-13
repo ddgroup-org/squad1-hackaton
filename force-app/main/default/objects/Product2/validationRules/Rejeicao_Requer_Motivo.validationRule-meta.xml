@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rejeicao_Requer_Motivo</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status_Aprovacao_Produto__c, "Rejeitado"),
+    ISBLANK(Motivo_Rejeicao__c)
+)</errorConditionFormula>
+    <errorMessage>É obrigatório preencher o Motivo da Rejeição antes de rejeitar este preço.</errorMessage>
+    <errorDisplayField>Motivo_Rejeicao__c</errorDisplayField>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Desconto_Sem_Aprovacao</fullName>
+    <active>true</active>
+    <description>Trava 2 — impede mover a Oportunidade para "Proposta Enviada" (Proposal/Quote) ou "Fechado/Ganho" (Closed Won) enquanto houver desconto comercial pendente/rejeitado (Status_Aprovacao_Margem__c diferente de "Aprovado por Jacob").</description>
+    <errorConditionFormula>AND(
+    Requer_Aprovacao_Desconto__c,
+    NOT(ISPICKVAL(Status_Aprovacao_Margem__c, "Aprovado por Jacob")),
+    OR(
+        ISPICKVAL(StageName, "Proposal/Quote"),
+        ISPICKVAL(StageName, "Closed Won")
+    )
+)</errorConditionFormula>
+    <errorMessage>Esta oportunidade possui desconto comercial pendente de aprovação. Solicite a aprovação a Jacob antes de avançar para esta etapa.</errorMessage>
+    <errorDisplayField>StageName</errorDisplayField>
+</ValidationRule>

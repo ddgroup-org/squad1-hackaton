@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Ultima_Aprovacao__c</fullName>
+    <label>Data/Hora da Última Aprovação</label>
+    <type>DateTime</type>
+    <required>false</required>
+    <description>Carimbo de data/hora exato em que Preco_m3__c foi aprovado por último. Controla a validade diária do preço: se DATEVALUE deste campo for anterior a hoje (ou estiver em branco), o preço é considerado expirado.</description>
+</CustomField>

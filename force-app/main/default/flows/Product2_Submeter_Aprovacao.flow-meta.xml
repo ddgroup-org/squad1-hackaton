@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <actionCalls>
+        <name>Submeter_Para_Aprovacao</name>
+        <label>Submeter para Aprovação</label>
+        <locationX>50</locationX>
+        <locationY>120</locationY>
+        <actionName>submit</actionName>
+        <actionType>submit</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>objectId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <description>Dispara automaticamente o Approval Process "Aprovacao_Preco_Produto" quando Preco_m3__c é alterado (Critério de Entrada — metade 1: mudança de preço). A outra metade do critério (validade diária expirada) é coberta pelo flow agendado Product2_Submissao_Diaria_Preco_Expirado, já que Entry Criteria do Approval Process não suporta ISCHANGED nem reavaliação por tempo.</description>
+    <environments>Default</environments>
+    <interviewLabel>Product2 - Submeter Aprovação {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Product2 - Submeter para Aprovação (Preço Alterado)</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Submeter_Para_Aprovacao</targetReference>
+        </connector>
+        <filterFormula>AND(
+    ISCHANGED({!$Record.Preco_m3__c}),
+    NOT(ISPICKVAL({!$Record.Status_Aprovacao_Produto__c}, "Em Aprovação"))
+)</filterFormula>
+        <object>Product2</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

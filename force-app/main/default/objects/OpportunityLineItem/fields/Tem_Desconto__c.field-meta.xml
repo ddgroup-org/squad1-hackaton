@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tem_Desconto__c</fullName>
+    <label>Tem Desconto</label>
+    <type>Checkbox</type>
+    <formula>Preco_Vendido__c &lt; Preco_Tabela__c</formula>
+    <description>Verdadeiro quando o preço vendido é menor que o preço de tabela.</description>
+</CustomField>
