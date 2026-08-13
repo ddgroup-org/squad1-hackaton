@@ -2,10 +2,11 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Desconto_Sem_Aprovacao</fullName>
     <active>true</active>
-    <description>Trava 2 — impede mover a Oportunidade para "Proposta Enviada" (Proposal/Quote) ou "Fechado/Ganho" (Closed Won) enquanto houver desconto comercial pendente/rejeitado (Status_Aprovacao_Margem__c diferente de "Aprovado por Jacob").</description>
+    <description>Trava 2 — bloqueia só a mudança de StageName p/ Proposal/Quote ou Closed Won com desconto pendente. Não bloqueia updates que não tocam StageName.</description>
     <errorConditionFormula>AND(
     Requer_Aprovacao_Desconto__c,
     NOT(ISPICKVAL(Status_Aprovacao_Margem__c, "Aprovado por Jacob")),
+    ISCHANGED(StageName),
     OR(
         ISPICKVAL(StageName, "Proposal/Quote"),
         ISPICKVAL(StageName, "Closed Won")
