@@ -16,7 +16,7 @@
             </value>
         </inputParameters>
     </actionCalls>
-    <description>Dispara automaticamente o Approval Process "Aprovacao_Preco_Produto" quando Preco_m3__c é alterado (Critério de Entrada — metade 1: mudança de preço). A outra metade do critério (validade diária expirada) é coberta pelo flow agendado Product2_Submissao_Diaria_Preco_Expirado, já que Entry Criteria do Approval Process não suporta ISCHANGED nem reavaliação por tempo.</description>
+    <description>Dispara automaticamente o Approval Process "Aprovacao_Preco_Produto" quando Preco_m3__c é alterado. Caso o preço fique expirado apenas pela passagem do dia (sem edição), a submissão é manual: o usuário usa o botão padrão "Submit for Approval" no registro do Produto (habilitado no Product2-Product Layout, removendo excludeButtons Submit).</description>
     <environments>Default</environments>
     <interviewLabel>Product2 - Submeter Aprovação {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Product2 - Submeter para Aprovação (Preço Alterado)</label>
