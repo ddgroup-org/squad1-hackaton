@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignmentRule>
+        <fullName>Roteamento_Por_Linha_Produto</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <assignedTo>Case_Laboratorio</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Case.Linha_Produto__c</field>
+                <operation>equals</operation>
+                <value>Cromatta,Flecha,Jato,Flash,Flash Jato</value>
+            </criteriaItems>
+        </ruleEntry>
+    </assignmentRule>
+</AssignmentRules>
