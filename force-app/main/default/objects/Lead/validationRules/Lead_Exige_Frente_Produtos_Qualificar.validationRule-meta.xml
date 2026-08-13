@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Exige_Frente_Produtos_Qualificar</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status),
+    ISPICKVAL(Status, &quot;Qualificado&quot;),
+    OR(
+        ISBLANK(Frente_Atuacao__c),
+        ISBLANK(Produtos_Interesse__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Informe a Frente de Atuação e os Produtos de Interesse antes de qualificar o Lead.</errorMessage>
+</ValidationRule>
