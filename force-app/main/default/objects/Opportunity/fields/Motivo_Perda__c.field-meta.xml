@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_Perda__c</fullName>
+    <externalId>false</externalId>
+    <label>Motivo da Perda</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Preço</fullName>
+                <default>false</default>
+                <label>Preço</label>
+            </value>
+            <value>
+                <fullName>Reprovação Técnica</fullName>
+                <default>false</default>
+                <label>Reprovação Técnica</label>
+            </value>
+            <value>
+                <fullName>Prazo de Amostra</fullName>
+                <default>false</default>
+                <label>Prazo de Amostra</label>
+            </value>
+            <value>
+                <fullName>Matéria-Prima</fullName>
+                <default>false</default>
+                <label>Matéria-Prima</label>
+            </value>
+            <value>
+                <fullName>Outros</fullName>
+                <default>false</default>
+                <label>Outros</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
