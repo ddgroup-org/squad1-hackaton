@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Cromatta - Gestão de Leads</label>
+    <description>Acesso de leitura e edição aos campos de qualificação técnica e comercial do Lead (CNPJ, Frente de Atuação, Produto Atual, Produtos de Interesse, Motivo da Perda).</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.CNPJ__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.Frente_Atuacao__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.Produto_Atual__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.Produtos_Interesse__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.Motivo_Perda_Lead__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+</PermissionSet>
