@@ -31,6 +31,10 @@
                 <behavior>Edit</behavior>
                 <field>CNPJ__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Razao_Social__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -44,6 +48,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Email</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Area_Empresa__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
