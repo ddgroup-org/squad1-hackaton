@@ -3,16 +3,13 @@
     <fullName>Consolidado_Sales_Process</fullName>
     <isActive>true</isActive>
     <values>
-        <fullName>Qualification</fullName>
+        <fullName>Cotação / Levantamento</fullName>
     </values>
     <values>
-        <fullName>Discovery</fullName>
+        <fullName>Validação de Preço / Margem</fullName>
     </values>
     <values>
         <fullName>Proposal/Quote</fullName>
-    </values>
-    <values>
-        <fullName>Negotiation</fullName>
     </values>
     <values>
         <fullName>Closed Won</fullName>
